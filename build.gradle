@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.dutra'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+project.ext.lwjglVersion   = "3.3.3"
+project.ext.jomlVersion    = "1.10.5"
+project.ext.slf4jVersion   = "2.0.9"
+project.ext.logbackVersion = "1.4.11"
+
+project.ext.lwjglNatives = {
+    def osName = System.getProperty("os.name").toLowerCase()
+    if (osName.contains("windows")) return "natives-windows"
+    else if (osName.contains("linux")) return "natives-linux"
+    else if (osName.contains("mac")) return "natives-macos"
+    throw new Error("Unrecognized or unsupported Operating System")
+}()
+
+dependencies {
+    implementation platform("org.lwjgl:lwjgl-bom:$lwjglVersion")
+
+    implementation "org.lwjgl:lwjgl"
+    implementation "org.lwjgl:lwjgl-glfw"
+    implementation "org.lwjgl:lwjgl-opengl"
+    implementation "org.lwjgl:lwjgl-stb"
+
+    runtimeOnly "org.lwjgl:lwjgl::$lwjglNatives"
+    runtimeOnly "org.lwjgl:lwjgl-glfw::$lwjglNatives"
+    runtimeOnly "org.lwjgl:lwjgl-opengl::$lwjglNatives"
+    runtimeOnly "org.lwjgl:lwjgl-stb::$lwjglNatives"
+
+    implementation "org.joml:joml:$jomlVersion"
+
+    implementation "org.slf4j:slf4j-api:$slf4jVersion"
+    runtimeOnly "ch.qos.logback:logback-classic:$logbackVersion"
+
+    implementation "org.jetbrains:annotations:24.0.1"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
